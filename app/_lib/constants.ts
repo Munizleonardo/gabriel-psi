@@ -13,6 +13,26 @@ export const PSYCHOLOGIST = {
   photoUrl: "/img-gabriel.jpeg" as string | null,
 };
 
+// Endereço da sala de atendimento presencial.
+const OFFICE_ADDRESS = {
+  street: "R. José Francisco Zeca, 190 - Sl 103",
+  neighborhood: "Centro",
+  city: "São Pedro da Aldeia",
+  state: "RJ",
+  postalCode: "28941-126",
+};
+
+export const OFFICE = {
+  ...OFFICE_ADDRESS,
+  fullAddress: `${OFFICE_ADDRESS.street} - ${OFFICE_ADDRESS.neighborhood}, ${OFFICE_ADDRESS.city} - ${OFFICE_ADDRESS.state}, ${OFFICE_ADDRESS.postalCode}`,
+  // Link do Google Maps (abre o app/site com a rota até a sala).
+  mapsUrl: "https://maps.app.goo.gl/Mm3E72QxGnczhMEGA?g_st=ic",
+  // Mapa embutido na página, localizado pelo endereço (não exige chave de API).
+  mapsEmbedUrl: `https://www.google.com/maps?q=${encodeURIComponent(
+    `${OFFICE_ADDRESS.street}, ${OFFICE_ADDRESS.neighborhood}, ${OFFICE_ADDRESS.city} - ${OFFICE_ADDRESS.state}, ${OFFICE_ADDRESS.postalCode}`
+  )}&output=embed`,
+};
+
 // Destino dos e-mails do formulário de contato (pode ser sobrescrito pela
 // env var CONTACT_EMAIL em produção).
 export const INITIAL_CONTACT_EMAIL = PSYCHOLOGIST.email;

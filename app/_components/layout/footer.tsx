@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { WhatsappIcon } from "@/app/_components/shared/whatsapp-icon";
 import { buildWhatsAppLink } from "@/app/_lib/whatsapp";
-import { PSYCHOLOGIST } from "@/app/_lib/constants";
+import { OFFICE, PSYCHOLOGIST } from "@/app/_lib/constants";
 
 const WHATSAPP_MESSAGE = "Olá, Gabriel! Vim pelo site e gostaria de agendar uma consulta.";
 
@@ -37,9 +37,18 @@ export function Footer() {
           </span>
           <span className="text-sm">CRP {PSYCHOLOGIST.crp}</span>
           <span className="max-w-xs text-sm">
-            Psicólogo clínico. Atendimento online para todo o Brasil e presencial na Região dos
-            Lagos (RJ).
+            Psicólogo clínico. Atendimento online para todo o Brasil e presencial em{" "}
+            {OFFICE.city} ({OFFICE.state}).
           </span>
+          <a
+            href={OFFICE.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex max-w-xs items-start gap-2 text-sm transition-colors hover:text-dark-brown-foreground"
+          >
+            <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+            <span>{OFFICE.fullAddress}</span>
+          </a>
         </div>
 
         <FooterCol title="Navegação">

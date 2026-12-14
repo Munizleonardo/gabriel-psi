@@ -7,7 +7,7 @@ import { LocationHeroSection } from "@/app/_components/sections/location-hero-se
 import { PresencialSection } from "@/app/_components/sections/presencial-section";
 import { ServicesSection } from "@/app/_components/sections/services-section";
 import { TherapySection } from "@/app/_components/sections/therapy-section";
-import { CITIES, SITE_URL } from "@/app/_lib/constants";
+import { CITIES, OFFICE, SITE_URL } from "@/app/_lib/constants";
 import { buildMetadata } from "@/app/_lib/metadata";
 
 const city = CITIES.saoPedroDaAldeia;
@@ -26,10 +26,13 @@ export default function PsicologoSaoPedroDaAldeiaPage() {
     url: `${SITE_URL}/${city.slug}`,
     address: {
       "@type": "PostalAddress",
+      streetAddress: OFFICE.street,
       addressLocality: city.name,
       addressRegion: city.state,
+      postalCode: OFFICE.postalCode,
       addressCountry: "BR",
     },
+    hasMap: OFFICE.mapsUrl,
   };
 
   return (
